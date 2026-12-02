@@ -2,13 +2,16 @@
  * 小サイズ表示向けに簡略化したファビコンを生成する。
  * 元の favicon-source.png は細部が多く 16x16 / 32x32 では潰れるため、
  * 太い「E」＋ティール背景のシンプルなデザインから各サイズを出力する。
+ *
+ * ICO は生成しない（to-ico 依存を避ける）。src/app/favicon.ico は
+ * コミット済み成果物をそのまま使い、必要なら別ツールで差し替える。
+ * メタデータ（layout.tsx）は PNG を参照している。
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import sharp from "sharp";
-import toIco from "to-ico";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, "..");
@@ -55,18 +58,14 @@ async function main() {
     { name: "favicon-48x48.png", size: 48 },
   ];
 
-  const pngBuffers = {};
+  let icon32 = null;
 
   for (const { name, size } of sizes) {
     const buffer = await renderPng(FAVICON_SVG, size);
-    pngBuffers[size] = buffer;
+    if (size === 32) icon32 = buffer;
     writeFileSync(join(publicDir, name), buffer);
     console.log(`wrote public/${name}`);
   }
-
-  const icon32 = pngBuffers[32];
-  const icon16 = pngBuffers[16];
-  const icon48 = pngBuffers[48];
 
   writeFileSync(join(appDir, "icon.png"), icon32);
   console.log("wrote src/app/icon.png");
@@ -76,10 +75,9 @@ async function main() {
   writeFileSync(join(appDir, "apple-icon.png"), appleBuffer);
   console.log("wrote public/apple-touch-icon.png & src/app/apple-icon.png");
 
-  const icoBuffer = await toIco([icon16, icon32, icon48]);
-  writeFileSync(join(appDir, "favicon.ico"), icoBuffer);
-  console.log("wrote src/app/favicon.ico (16, 32, 48)");
-
+  console.log(
+    "Skipped favicon.ico (keep committed src/app/favicon.ico; metadata uses PNG).",
+  );
   console.log("Done.");
 }
 
