@@ -1,0 +1,38 @@
+{
+  "id": null,
+  "name": "XBA-H3",
+  "brand": "Sony",
+  "price": null,
+  "url": "https://www.sony.jp/sp-acc/products/XBA-H3/",
+  "rakuten_url": null,
+  "rakuten_price": null,
+  "rakuten_updated_at": null,
+  "yahoo_url": null,
+  "yahoo_price": null,
+  "yahoo_updated_at": null,
+  "image_url": null,
+  "category": "有線",
+  "noise_cancelling": false,
+  "battery_life": null,
+  "water_resistance": null,
+  "description": "16mmダイナミック＋BA2基のハイブリッド3ウェイ有線カナル。着脱コード・マイク付きコード付属。",
+  "long_description": "有線ハイブリッドで広帯域再生を試したい人向けの生産完了モデルです。公式では16mmダイナミックとBA2基の3ウェイ構成、再生周波数帯域3Hz〜40,000Hz、感度107dB/mW、インピーダンス40Ω、本体約10g（コード除く）とされています。通常コードとスマートフォン向けマイク／リモコン付きコードを使い分けられる一方、現行の店頭価格は公式ではオープン価格・取扱終了のため未確認です。無線ANCや充電不要の音質寄りの使い方に向き、完全ワイヤレスの利便性を求める用途には向きません。",
+  "created_at": null,
+  "updated_at": null,
+  "_input_name": "XBA-H3",
+  "_notes": "公式は生産完了・オープン価格。比較サイト価格は使わず price は null。",
+  "_unverified_fields": [
+    "price"
+  ],
+  "_sources": {
+    "name": "https://www.sony.jp/sp-acc/products/XBA-H3/",
+    "brand": "https://www.sony.jp/sp-acc/products/XBA-H3/",
+    "url": "https://www.sony.jp/sp-acc/products/XBA-H3/",
+    "category": "https://www.sony.jp/sp-acc/products/XBA-H3/",
+    "noise_cancelling": "https://www.sony.jp/sp-acc/products/XBA-H3/",
+    "description": "https://www.sony.jp/sp-acc/products/XBA-H3/",
+    "long_description": "https://www.sony.jp/sp-acc/products/XBA-H3/",
+    "spec": "https://www.sony.jp/sp-acc/products/XBA-H3/spec.html"
+  },
+  "_image_pending": true
+}

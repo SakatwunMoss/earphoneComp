@@ -1,0 +1,38 @@
+{
+  "id": null,
+  "name": "ATH-LS300",
+  "brand": "Audio-Technica",
+  "price": null,
+  "url": "https://www.audio-technica.co.jp/product/ATH-LS300",
+  "rakuten_url": null,
+  "rakuten_price": null,
+  "rakuten_updated_at": null,
+  "yahoo_url": null,
+  "yahoo_price": null,
+  "yahoo_updated_at": null,
+  "image_url": null,
+  "category": "有線",
+  "noise_cancelling": false,
+  "battery_life": null,
+  "water_resistance": null,
+  "description": "トリプルBAドライバー採用の有線カナル型。A2DC着脱コード（3.5mm）付属。",
+  "long_description": "有線でバランスド・アーマチュアらしい解像感を試したい人向けのエントリー〜ミドル寄りのIEMです。公式では低中高域用に3基のBAドライバーと専用ネットワークを採用し、A2DC着脱コード（約1.2m・3.5mm L型）が付属します。バッテリーやANC、防水といった無線指標は対象外で、再生機器側の3.5mm出力とケーブル交換可否が選定ポイントになります。生産完了品のため現行価格・在庫は公式では追いにくく、購入前に入手性の確認が必要です。完全ワイヤレスの利便性より、遅延の少なさと有線ならではの鳴りを優先する人に向きます。",
+  "created_at": null,
+  "updated_at": null,
+  "_input_name": "ATH-LS300",
+  "_notes": "公式は生産完了・希望小売の明示なし。price は未確認のため null。有線のため battery_life / water_resistance は該当なしで null。",
+  "_unverified_fields": [
+    "price"
+  ],
+  "_sources": {
+    "name": "https://www.audio-technica.co.jp/product/ATH-LS300",
+    "brand": "https://www.audio-technica.co.jp/product/ATH-LS300",
+    "category": "https://www.audio-technica.co.jp/product/ATH-LS300",
+    "noise_cancelling": "https://www.audio-technica.co.jp/product/ATH-LS300",
+    "description": "https://www.audio-technica.co.jp/product/ATH-LS300",
+    "long_description": "https://www.audio-technica.co.jp/product/ATH-LS300",
+    "url": "https://www.audio-technica.co.jp/product/ATH-LS300",
+    "technical_manual": "https://www.audio-technica.co.jp/pdf/support/ATH-LS400_LS300_UM.pdf"
+  },
+  "_image_pending": true
+}

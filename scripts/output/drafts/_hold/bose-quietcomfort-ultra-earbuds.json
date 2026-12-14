@@ -1,0 +1,37 @@
+{
+  "id": null,
+  "name": "QuietComfort Ultra Earbuds",
+  "brand": "Bose",
+  "price": null,
+  "url": "https://www.bose.co.jp/ja_jp/support/articles/HC2782/productCodes/QCUE-HEADPHONEIN/article.html",
+  "rakuten_url": null,
+  "rakuten_price": null,
+  "rakuten_updated_at": null,
+  "yahoo_url": null,
+  "yahoo_price": null,
+  "yahoo_updated_at": null,
+  "image_url": null,
+  "category": "完全ワイヤレス",
+  "noise_cancelling": true,
+  "battery_life": null,
+  "water_resistance": null,
+  "description": null,
+  "long_description": null,
+  "created_at": null,
+  "updated_at": null,
+  "_input_name": "QuietComfort Ultra Earbuds",
+  "_hold_reason": "生産完了・後継あり。Bose公式サポートは初代の販売期間を2023～2025年、第2世代を2025～現在と記載。カタログには既に QuietComfort Ultra Earbuds(第2世代) があるため、今回は投入対象外。",
+  "_unverified_fields": [
+    "price",
+    "battery_life",
+    "water_resistance",
+    "description",
+    "long_description"
+  ],
+  "_sources": {
+    "sales_period_gen1": "https://www.bose.co.jp/ja_jp/support/articles/HC2782/productCodes/QCUE-HEADPHONEIN/article.html",
+    "sales_period_gen2": "https://www.bose.co.jp/ja_jp/support/articles/HC2555/productCodes/QCUE2-HEADPHONEIN/article.html",
+    "gen2_product": "https://www.bose.co.jp/p/earbuds/bose-quietcomfort-ultra-earbuds-2nd-gen/QCUE2-HEADPHONEIN.html",
+    "gen2_press": "https://www.bose.co.jp/pressroom/bose-announces-the-quietcomfort-ultra-earbuds-2nd-gen"
+  }
+}

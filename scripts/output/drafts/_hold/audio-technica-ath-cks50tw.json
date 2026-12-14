@@ -1,0 +1,41 @@
+{
+  "id": null,
+  "name": "ATH-CKS50TW",
+  "brand": "Audio-Technica",
+  "price": null,
+  "url": "https://www.audio-technica.co.jp/product/ATH-CKS50TW",
+  "rakuten_url": null,
+  "rakuten_price": null,
+  "rakuten_updated_at": null,
+  "yahoo_url": null,
+  "yahoo_price": null,
+  "yahoo_updated_at": null,
+  "image_url": null,
+  "category": "完全ワイヤレス",
+  "noise_cancelling": true,
+  "battery_life": "最大約20時間(ANCオフ、単体) / 最大約15時間(ANCオン、単体) / 最大約50時間(ケース込み)",
+  "water_resistance": "IPX4",
+  "description": "SOLID BASSシリーズの完全ワイヤレス。φ9mmドライバーとフィードフォワードANC、イヤホン単体最大約20時間再生が特徴。",
+  "long_description": "重低音寄りのサウンドと長時間バッテリーを優先したい人向けの完全ワイヤレスです。公式仕様ではイヤホン単体でANCオフ時最大約20時間、オン時約15時間、ケース併用で最大約50時間とされ、充電頻度を抑えたい日常使いに向きます。フィードフォワード式のANCとヒアスルー、マルチポイントを備え、通勤や家事中の音楽再生に使いやすい一方、生産完了品のため入手性は店舗在庫に左右されます。防水はイヤホン本体のみIPX4相当で、水没や入浴用途は想定外です。最新フラッグシップ級のANCやアプリ体験を最優先する人より、低音の量感と持ちのよさを割り切って選ぶ人に合いやすいモデルです。",
+  "created_at": null,
+  "updated_at": null,
+  "_input_name": "SOLID BASS ATH-CKS50TW",
+  "_notes": "希望小売は公式発表でオープン価格。現行の店頭価格は比較サイトを使わず未確認のため price は null。生産完了。",
+  "_unverified_fields": [
+    "price"
+  ],
+  "_sources": {
+    "name": "https://www.audio-technica.co.jp/product/ATH-CKS50TW",
+    "brand": "https://www.audio-technica.co.jp/product/ATH-CKS50TW",
+    "category": "https://www.audio-technica.co.jp/product/ATH-CKS50TW",
+    "noise_cancelling": "https://www.audio-technica.co.jp/product/ATH-CKS50TW",
+    "battery_life": "https://www.audio-technica.co.jp/product/ATH-CKS50TW",
+    "water_resistance": "https://www.audio-technica.co.jp/product/ATH-CKS50TW",
+    "description": "https://www.audio-technica.co.jp/product/ATH-CKS50TW",
+    "long_description": "https://www.audio-technica.co.jp/product/ATH-CKS50TW",
+    "url": "https://www.audio-technica.co.jp/product/ATH-CKS50TW",
+    "technical_manual": "https://www.audio-technica.co.jp/document/ATH-CKS50TW/pdf/UM/ATH-CKS50TW-UM-JA.pdf",
+    "price_open": "https://www.audio-technica.co.jp/news/detail/144"
+  },
+  "_image_pending": true
+}
