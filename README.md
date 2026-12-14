@@ -58,7 +58,7 @@ npm run sync-rakuten-links
 | `RAKUTEN_APP_ID` | 楽天ウェブサービスのアプリ ID（UUID 形式） |
 | `RAKUTEN_ACCESS_KEY` | 楽天ウェブサービスのアクセスキー |
 | `RAKUTEN_AFFILIATE_ID` | 楽天アフィリエイト ID |
-| `RAKUTEN_ORIGIN` | （任意）アプリ登録時の許可ドメイン。Web application の場合は必須（例: `https://earphone-comp.vercel.app`）。Backend service なら不要 |
+| `RAKUTEN_ORIGIN` | （任意）アプリ登録時の許可ドメイン。Web application の場合は必須（例: `https://earphone-compare.com`）。Backend service なら不要 |
 | `DRY_RUN` | `true` のとき DB 更新せずログのみ |
 
 楽天 API は 2026 年以降、旧エンドポイント（`app.rakuten.co.jp`）が廃止され、`applicationId` と `accessKey` の両方が必須です。

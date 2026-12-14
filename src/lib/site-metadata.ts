@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 /** 本番ベース URL。NEXT_PUBLIC_SITE_URL があれば優先 */
 export const SITE_URL = new URL(
-  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://earphone-comp.vercel.app",
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://earphone-compare.com",
 );
 export const SITE_NAME = "Earphone Compare";
 export const SITE_TITLE = "イヤホン比較サイト | Earphone Compare";
