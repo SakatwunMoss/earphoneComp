@@ -42,3 +42,8 @@ yarn-error.log*
 next-env.d.ts
 scripts/tmp/
 *.dry-run.csv
+
+# scripts regenerable outputs
+scripts/output/missing-models.csv
+scripts/output/import-drafts-preview.json
+scripts/output/drafts/_summary.csv
