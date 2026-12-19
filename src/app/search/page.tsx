@@ -49,7 +49,7 @@ export default async function SearchPage({ searchParams }: PageProps) {
       <div className="flex flex-1 flex-col px-6 py-10">
         <main className="mx-auto w-full max-w-6xl">
           <Breadcrumbs
-            items={[{ label: "ホーム", href: "/" }, { label: "検索", href: "/search" }]}
+            items={[{ label: "ホーム", href: "/" }, { label: "検索" }]}
           />
           <h1 className="mb-4 text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl">
             検索
@@ -69,7 +69,7 @@ export default async function SearchPage({ searchParams }: PageProps) {
     <div className="flex flex-1 flex-col px-6 py-10">
       <main className="mx-auto w-full max-w-6xl">
         <Breadcrumbs
-          items={[{ label: "ホーム", href: "/" }, { label: "検索", href: "/search" }]}
+          items={[{ label: "ホーム", href: "/" }, { label: "検索" }]}
         />
         <h1 className="mb-2 text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl">
           「{keyword}」の検索結果
@@ -86,7 +86,7 @@ export default async function SearchPage({ searchParams }: PageProps) {
               該当する機種が見つかりませんでした
             </p>
           ) : (
-            <SearchCompareGrid earphones={earphones} />
+            <SearchCompareGrid earphones={earphones} query={keyword} />
           )}
         </FilterPanel>
 
@@ -95,7 +95,7 @@ export default async function SearchPage({ searchParams }: PageProps) {
             href="/"
             className="text-sm text-gray-600 transition-colors hover:text-teal-700"
           >
-            ← 一覧に戻る
+            ← ホームへ戻る
           </Link>
         </p>
       </main>

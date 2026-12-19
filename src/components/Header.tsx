@@ -26,7 +26,7 @@ const NAV_LINKS: NavLink[] = [
   { href: "/", label: "ホーム" },
   { href: "/diagnose", label: diagnoseCopy.nav.label },
   { href: "/columns", label: "コラム" },
-  { href: "/about", label: "サイトについて" },
+  { href: "/about", label: "運営者情報" },
 ];
 
 function isActivePath(pathname: string, href: string) {

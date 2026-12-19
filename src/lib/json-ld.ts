@@ -50,37 +50,22 @@ function buildOffer(offer: OfferInput): JsonLd | null {
   };
 }
 
-/** Product（詳細ページ） */
+/**
+ * Product（詳細ページ）
+ * Offer は実際に価格を取得できた販売ページ（楽天・Yahoo!）だけにする。
+ * 定価に公式・参考ページの URL を組み合わせると、実在しない販売情報になるため出さない。
+ */
 export function buildProductJsonLd(earphone: Earphone): JsonLd {
-  const productPageUrl = absoluteUrl(
-    earphonePagePath(earphone.brand, earphone.id),
-  );
-
   const offers: JsonLd[] = [];
 
-  const primaryOffer = buildOffer({
-    price: earphone.price,
-    url: earphone.url?.trim() || productPageUrl,
-  });
-  if (primaryOffer) {
-    offers.push(primaryOffer);
-  }
-
-  if (earphone.rakuten_url?.trim()) {
-    const rakutenOffer = buildOffer({
-      price: earphone.rakuten_price,
-      url: earphone.rakuten_url.trim(),
-    });
-    if (rakutenOffer) {
-      offers.push(rakutenOffer);
-    } else {
-      // 価格未取得でも楽天 URL がある場合は候補として URL のみ含める
-      offers.push({
-        "@type": "Offer",
-        priceCurrency: "JPY",
-        url: earphone.rakuten_url.trim(),
-      });
-    }
+  for (const [url, price] of [
+    [earphone.rakuten_url, earphone.rakuten_price],
+    [earphone.yahoo_url, earphone.yahoo_price],
+  ] as const) {
+    const trimmed = url?.trim();
+    if (!trimmed) continue;
+    const offer = buildOffer({ price, url: trimmed });
+    if (offer) offers.push(offer);
   }
 
   const jsonLd: JsonLd = {

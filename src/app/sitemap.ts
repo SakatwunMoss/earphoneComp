@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { brandPagePath, earphonePagePath } from "@/lib/brand-url";
+import { columns } from "@/lib/columns";
 import { getAllEarphones } from "@/lib/earphones-data";
 import { SITE_URL } from "@/lib/site-metadata";
 
@@ -57,6 +58,30 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(row.updated_at),
       changeFrequency: "weekly",
       priority: 0.6,
+    });
+  }
+
+  const columnDates = columns.map((column) => column.publishedAt);
+  entries.push({
+    url: `${base}/columns`,
+    lastModified: latestDate(columnDates),
+    changeFrequency: "weekly",
+    priority: 0.7,
+  });
+  for (const column of columns) {
+    entries.push({
+      url: `${base}/columns/${column.slug}`,
+      lastModified: new Date(column.publishedAt),
+      changeFrequency: "monthly",
+      priority: 0.6,
+    });
+  }
+
+  for (const path of ["/about", "/privacy-policy", "/contact"]) {
+    entries.push({
+      url: `${base}${path}`,
+      changeFrequency: "yearly",
+      priority: 0.3,
     });
   }
 

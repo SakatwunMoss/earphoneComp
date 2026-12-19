@@ -7,7 +7,7 @@ import {
   type AffiliateProduct,
   type AffiliateProvider,
 } from "@/lib/affiliate-display";
-import { shopLabelFromUrl } from "@/lib/shop-label";
+import { resolveOfficialLink } from "@/lib/official-link";
 
 type ShopLink = {
   provider: AffiliateProvider;
@@ -63,10 +63,10 @@ export function AffiliateActions({
   className = "",
 }: AffiliateActionsProps) {
   const shops = shopLinks(product);
-  const officialUrl = normalizeExternalUrl(product.url);
+  const official = resolveOfficialLink(product.brand, product.url);
   const compact = density === "compact";
 
-  if (shops.length === 0 && !officialUrl) {
+  if (shops.length === 0 && !official) {
     return null;
   }
 
@@ -95,15 +95,15 @@ export function AffiliateActions({
           ))}
         </div>
       ) : null}
-      {officialUrl ? (
+      {official ? (
         <p className={shops.length > 0 ? "mt-2" : ""}>
           <a
-            href={officialUrl}
+            href={official.href}
             target="_blank"
             rel="noopener noreferrer"
             className="text-sm text-gray-500 underline decoration-gray-300 underline-offset-2 transition-colors hover:text-gray-700"
           >
-            {shopLabelFromUrl(officialUrl)}のページ
+            {official.label}
             <span className="sr-only">（新しいタブで開きます）</span>
           </a>
         </p>

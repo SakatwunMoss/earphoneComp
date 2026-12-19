@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
 
 import { AffiliateActions } from "@/components/AffiliateActions";
+import { resolveColumnLink } from "@/lib/column-links";
 import type { Earphone } from "@/types/database";
 
 type Block =
@@ -84,8 +85,8 @@ function renderInline(text: string): ReactNode[] {
       );
     } else {
       const label = match[2] ?? "";
-      const href = match[3] ?? "";
-      if (href.startsWith("/")) {
+      const href = resolveColumnLink(match[3] ?? "");
+      if (href) {
         nodes.push(
           <Link
             key={key++}

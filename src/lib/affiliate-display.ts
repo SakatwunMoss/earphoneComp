@@ -17,6 +17,7 @@ export type AffiliateProduct = Pick<
   Earphone,
   | "id"
   | "name"
+  | "brand"
   | "url"
   | "rakuten_url"
   | "rakuten_price"
