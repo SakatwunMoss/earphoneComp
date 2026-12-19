@@ -19,7 +19,7 @@ export default function ColumnsPage() {
           href="/"
           className="mb-6 inline-block text-sm text-gray-600 transition-colors hover:text-teal-700"
         >
-          ← 一覧に戻る
+          ← ホームへ戻る
         </Link>
 
         <h1 className="mb-2 text-3xl font-semibold tracking-tight text-gray-900">

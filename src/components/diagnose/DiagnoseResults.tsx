@@ -85,8 +85,7 @@ export function DiagnoseResults({
   );
 
   const top3Ids = items.slice(0, 3).map((item) => item.earphone.id);
-  const top3CompareHref =
-    top3Ids.length > 0 ? comparePagePath(top3Ids) : "/compare";
+  const top3CompareHref = comparePagePath(top3Ids, { kind: "diagnose" });
   const topCount = Math.min(3, top3Ids.length);
 
   if (items.length === 0) {
@@ -209,7 +208,10 @@ export function DiagnoseResults({
 
       <CompareFloatingBar
         showBrand
-        compareHref={comparePagePath(selected.map((item) => item.id))}
+        compareHref={comparePagePath(
+          selected.map((item) => item.id),
+          { kind: "diagnose" },
+        )}
         selected={selected.map((item) => ({
           id: item.id,
           name: item.name,

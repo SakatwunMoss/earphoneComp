@@ -9,6 +9,9 @@ export const metadata: Metadata = createPageMetadata({
   path: "/privacy-policy",
 });
 
+const linkClassName =
+  "text-teal-600 underline underline-offset-2 transition-colors hover:text-teal-700";
+
 export default function PrivacyPolicyPage() {
   return (
     <div className="flex flex-1 flex-col px-6 py-10">
@@ -17,7 +20,7 @@ export default function PrivacyPolicyPage() {
           href="/"
           className="mb-6 inline-block text-sm text-gray-600 transition-colors hover:text-teal-700"
         >
-          ← 一覧に戻る
+          ← ホームへ戻る
         </Link>
 
         <h1 className="mb-8 text-3xl font-semibold tracking-tight text-gray-900">
@@ -40,13 +43,91 @@ export default function PrivacyPolicyPage() {
               広告について
             </h2>
             <p className="mb-3">
-              当サイトでは、Googleアドセンスを含む第三者配信の広告サービスを利用する可能性があります。これらの広告配信事業者は、ユーザーの興味に応じた広告を表示するためにCookieを使用する場合があります。
+              当サイトでは、第三者配信の広告サービス「Google アドセンス」を利用する場合があります。Google などの第三者配信事業者は Cookie を使用して、ユーザーが当サイトや他のウェブサイトに過去にアクセスした際の情報に基づいて広告を配信します。
             </p>
             <p className="mb-3">
-              広告配信事業者が使用するCookieには、個人を特定する情報は含まれません。ユーザーは、ブラウザの設定によりCookieを無効にすることができます。
+              Google が広告 Cookie を使用することにより、Google やそのパートナーは当サイトや他のサイトへのアクセス情報に基づいて、適切な広告をユーザーに表示できます。ユーザーは
+              <a
+                href="https://adssettings.google.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={linkClassName}
+              >
+                Google の広告設定
+              </a>
+              でパーソナライズ広告を無効にできます。また、
+              <a
+                href="https://www.aboutads.info/choices/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={linkClassName}
+              >
+                www.aboutads.info
+              </a>
+              にアクセスすると、第三者配信事業者の Cookie を無効にできます。
             </p>
             <p>
-              Cookieを無効にした場合、一部のサービスが正しく動作しないことがあります。
+              Google による情報の取り扱いについては、
+              <a
+                href="https://policies.google.com/technologies/ads?hl=ja"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={linkClassName}
+              >
+                Google の広告に関するポリシー
+              </a>
+              をご覧ください。広告を掲載する場合は、本文やナビゲーションと区別できるよう「スポンサーリンク」と表示します。
+            </p>
+          </section>
+
+          <section>
+            <h2 className="mb-3 text-lg font-medium text-gray-900">
+              アフィリエイトプログラムについて
+            </h2>
+            <p className="mb-3">
+              当サイトは、楽天アフィリエイト、およびバリューコマース（Yahoo!ショッピング）のアフィリエイトプログラムに参加しています。「楽天で価格を見る」「Yahoo!ショッピングで価格を見る」のボタンは各ショップの商品ページへのアフィリエイトリンクで、リンク経由で商品が購入された場合、当サイトが紹介料を受け取ることがあります。
+            </p>
+            <p>
+              アフィリエイトリンクを含むページには「本ページはプロモーションを含みます」と表示しています。商品の販売・発送・返品は各ショップが行い、当サイトでは商品を販売していません。
+            </p>
+          </section>
+
+          <section>
+            <h2 className="mb-3 text-lg font-medium text-gray-900">
+              アクセス解析ツールについて
+            </h2>
+            <p className="mb-3">
+              当サイトでは、サイトの利用状況を把握するために Google アナリティクス、および Vercel Web Analytics を利用しています。Google アナリティクスは Cookie を使用してトラフィックデータを収集しますが、このデータは匿名で収集されており、個人を特定するものではありません。
+            </p>
+            <p>
+              Cookie を無効にすることでデータの収集を拒否できます。詳しくは
+              <a
+                href="https://marketingplatform.google.com/about/analytics/terms/jp/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={linkClassName}
+              >
+                Google アナリティクス利用規約
+              </a>
+              および
+              <a
+                href="https://policies.google.com/technologies/partner-sites?hl=ja"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={linkClassName}
+              >
+                Google のサービスを使用するサイトやアプリから収集した情報の Google による使用
+              </a>
+              をご覧ください。
+            </p>
+          </section>
+
+          <section>
+            <h2 className="mb-3 text-lg font-medium text-gray-900">
+              ブラウザに保存する情報について
+            </h2>
+            <p>
+              好み診断の回答と結果は、診断を再開できるようにお使いのブラウザのセッションストレージに一時的に保存します。タブを閉じると消去され、当サイトのサーバーには送信しません。
             </p>
           </section>
 
@@ -68,7 +149,24 @@ export default function PrivacyPolicyPage() {
             </p>
           </section>
 
-          <p className="pt-4 text-gray-500">制定日: 2026年8月23日</p>
+          <section>
+            <h2 className="mb-3 text-lg font-medium text-gray-900">
+              お問い合わせ
+            </h2>
+            <p>
+              本ポリシーに関するお問い合わせは、
+              <Link href="/contact" className={linkClassName}>
+                お問い合わせページ
+              </Link>
+              の連絡先までお願いいたします。
+            </p>
+          </section>
+
+          <p className="pt-4 text-gray-500">
+            制定日: 2026年8月23日
+            <br />
+            最終改定日: 2026年12月19日
+          </p>
         </div>
       </main>
     </div>

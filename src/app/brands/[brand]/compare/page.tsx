@@ -90,7 +90,7 @@ export default async function BrandComparePage({
               href={brandPagePath(brand)}
               className="text-sm font-medium text-teal-600 transition-colors hover:text-teal-700"
             >
-              ← 一覧に戻る
+              ← 機種一覧に戻る
             </Link>
           </p>
           <h1 className="text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl">

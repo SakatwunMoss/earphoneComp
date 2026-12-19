@@ -6,10 +6,9 @@
 
 - [ホーム（ブランド一覧）](https://earphone-compare.com/): 登録ブランド一覧からイヤホンを探せます
 - [検索・端末一覧](https://earphone-compare.com/search): キーワード・カテゴリ・価格などで機種を絞り込み検索できます
-- [スペック比較](https://earphone-compare.com/compare): 選択したイヤホンを価格・NC・バッテリーなどで横並び比較できます
 - [コラム記事一覧](https://earphone-compare.com/columns): イヤホン選びに役立つ記事一覧です
 - [運営者情報](https://earphone-compare.com/about): サイトの目的と運営者について
-- [お問い合わせ](https://earphone-compare.com/contact): ご連絡用フォーム
+- [お問い合わせ](https://earphone-compare.com/contact): 連絡先メールアドレス
 - [プライバシーポリシー](https://earphone-compare.com/privacy-policy): 個人情報の取り扱いについて
 
 ブランド別の端末一覧は `/brands/{brand}`、個別機種の詳細は `/brands/{brand}/{id}` にあります。サイトマップは [sitemap.xml](https://earphone-compare.com/sitemap.xml) を参照してください。

@@ -11,9 +11,11 @@ const MAX_COMPARE = 3;
 
 type SearchCompareGridProps = {
   earphones: Earphone[];
+  /** 比較ページから検索結果へ戻るための検索語 */
+  query: string;
 };
 
-export function SearchCompareGrid({ earphones }: SearchCompareGridProps) {
+export function SearchCompareGrid({ earphones, query }: SearchCompareGridProps) {
   const [selected, setSelected] = useState<Earphone[]>([]);
   const [limitMessage, setLimitMessage] = useState<string | null>(null);
 
@@ -69,7 +71,10 @@ export function SearchCompareGrid({ earphones }: SearchCompareGridProps) {
 
       <CompareFloatingBar
         showBrand
-        compareHref={comparePagePath(selected.map((item) => item.id))}
+        compareHref={comparePagePath(
+          selected.map((item) => item.id),
+          { kind: "search", query },
+        )}
         selected={selected.map((item) => ({
           id: item.id,
           name: item.name,

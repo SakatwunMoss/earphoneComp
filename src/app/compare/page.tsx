@@ -11,8 +11,27 @@ import { getEarphonesByIds } from "@/lib/earphones-data";
 import { createPageMetadata } from "@/lib/site-metadata";
 
 type PageProps = {
-  searchParams: Promise<{ ids?: string | string[] }>;
+  searchParams: Promise<{
+    ids?: string | string[];
+    from?: string | string[];
+    q?: string | string[];
+  }>;
 };
+
+function firstParam(value: string | string[] | undefined): string {
+  return (Array.isArray(value) ? value[0] : value)?.trim() ?? "";
+}
+
+/** 遷移元に合わせた「戻る」リンク。不明なときはホームへ戻す。 */
+function backLink(from: string, query: string): { href: string; label: string } {
+  if (from === "search" && query) {
+    return { href: `/search?q=${encodeURIComponent(query)}`, label: "← 検索結果に戻る" };
+  }
+  if (from === "diagnose") {
+    return { href: "/diagnose", label: "← 診断結果に戻る" };
+  }
+  return { href: "/", label: "← ホームへ戻る" };
+}
 
 const MAX_COMPARE = 3;
 
@@ -40,7 +59,9 @@ export async function generateMetadata({
 }
 
 export default async function ComparePage({ searchParams }: PageProps) {
-  const ids = parseCompareIds((await searchParams).ids);
+  const params = await searchParams;
+  const ids = parseCompareIds(params.ids);
+  const back = backLink(firstParam(params.from), firstParam(params.q));
 
   if (ids.length === 0 || ids.length > MAX_COMPARE) {
     notFound();
@@ -56,16 +77,16 @@ export default async function ComparePage({ searchParams }: PageProps) {
     <div className="flex flex-1 flex-col px-6 py-10">
       <main className="mx-auto w-full max-w-6xl">
         <Breadcrumbs
-          items={[{ label: "ホーム", href: "/" }, { label: "比較", href: "/compare" }]}
+          items={[{ label: "ホーム", href: "/" }, { label: "比較" }]}
         />
 
         <header className="mb-8">
           <p className="mb-3">
             <Link
-              href="/search"
+              href={back.href}
               className="text-sm font-medium text-teal-600 transition-colors hover:text-teal-700"
             >
-              ← 検索結果に戻る
+              {back.label}
             </Link>
           </p>
           <h1 className="text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl">

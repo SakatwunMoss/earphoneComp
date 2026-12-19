@@ -12,7 +12,9 @@
     "sync-yahoo-links": "node scripts/sync-yahoo-links.mjs",
     "export-earphones-json": "node scripts/export-earphones-json.mjs",
     "seed-long-descriptions": "node scripts/seed-long-descriptions.mjs",
-    "generate-favicons": "node scripts/generate-favicons.mjs"
+    "generate-favicons": "node scripts/generate-favicons.mjs",
+    "test": "tsx --test src/lib/*.test.ts src/lib/diagnose/*.test.ts",
+    "check-links": "node scripts/check-links.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
