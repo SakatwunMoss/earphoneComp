@@ -16,6 +16,8 @@ import {
 } from "@/lib/site-metadata";
 import "./globals.css";
 
+const ADSENSE_CLIENT_ID = "ca-pub-7938835154204291";
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -60,7 +62,7 @@ export const metadata: Metadata = {
     apple: "/apple-touch-icon.png",
   },
   other: {
-    "google-adsense-account": "ca-pub-7938835154204291",
+    "google-adsense-account": ADSENSE_CLIENT_ID,
   },
 };
 
@@ -75,6 +77,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="ja"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <head>
+        {/* Google AdSense（サイト確認・自動広告用）。next/script は data-nscript 属性が付くため使わない */}
+        <script
+          async
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT_ID}`}
+          crossOrigin="anonymous"
+        />
+      </head>
       <body className="flex min-h-full flex-col bg-white text-gray-900">
         <GoogleAnalytics />
         <DiagnoseReturningGuard />
