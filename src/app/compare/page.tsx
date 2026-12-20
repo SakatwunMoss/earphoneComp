@@ -54,7 +54,10 @@ export async function generateMetadata({
     title: "イヤホン比較",
     description:
       "選択したイヤホンをスペック比較。価格・NC・バッテリーなどをブランドをまたいで横並びで確認できます。",
-    path: comparePagePath(ids),
+    // 並び順で URL が揺れないよう canonical 用にだけソートする（表示順はユーザー選択順のまま）
+    path: comparePagePath([...ids].sort()),
+    // 組み合わせが無数にあり内容も近いため検索インデックスに載せない
+    noindex: true,
   });
 }
 

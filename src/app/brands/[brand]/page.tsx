@@ -17,6 +17,7 @@ import {
   filterEarphonesByBrand,
   getCategoriesForBrand,
   getEarphonesByBrand,
+  isIndexableBrand,
   getStaticBrandParams,
 } from "@/lib/earphones-data";
 import { buildItemListJsonLd } from "@/lib/json-ld";
@@ -51,6 +52,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: `${brand}のイヤホン一覧`,
     description: `${brand}ブランドのイヤホンを一覧・比較。価格やスペックを確認できます。`,
     path: brandPagePath(brand),
+    noindex: !isIndexableBrand(brand),
   });
 }
 

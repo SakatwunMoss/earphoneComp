@@ -49,7 +49,10 @@ export async function generateMetadata({
   return createPageMetadata({
     title: `${brand}のイヤホン比較`,
     description: `${brand}ブランドのイヤホンをスペック比較。価格・NC・バッテリーなどを横並びで確認できます。`,
-    path: brandComparePagePath(brand, ids),
+    // 並び順で URL が揺れないよう canonical 用にだけソートする（表示順はユーザー選択順のまま）
+    path: brandComparePagePath(brand, [...ids].sort()),
+    // 組み合わせが無数にあり内容も近いため検索インデックスに載せない
+    noindex: true,
   });
 }
 
