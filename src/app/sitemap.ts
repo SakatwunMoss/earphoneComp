@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 import { brandPagePath, earphonePagePath } from "@/lib/brand-url";
 import { columns } from "@/lib/columns";
-import { getAllEarphones } from "@/lib/earphones-data";
+import { getAllEarphones, isIndexableBrand } from "@/lib/earphones-data";
 import { SITE_URL } from "@/lib/site-metadata";
 
 function latestDate(dates: string[]): Date | undefined {
@@ -44,6 +44,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const [brand, dates] of [...brandUpdatedAt.entries()].sort(([a], [b]) =>
     a.localeCompare(b, "en", { sensitivity: "base" }),
   )) {
+    // noindex のブランドページは sitemap に載せない
+    if (!isIndexableBrand(brand)) {
+      continue;
+    }
     entries.push({
       url: `${base}${brandPagePath(brand)}`,
       lastModified: latestDate(dates),

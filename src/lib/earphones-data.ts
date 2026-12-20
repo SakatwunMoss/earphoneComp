@@ -85,6 +85,13 @@ export function getBrandSummaries(): { brand: string; count: number }[] {
     );
 }
 
+/** ブランドページを検索インデックス対象にする最小機種数。未満は詳細ページとほぼ同内容になるため noindex */
+export const MIN_INDEXABLE_BRAND_MODEL_COUNT = 2;
+
+export function isIndexableBrand(brand: string): boolean {
+  return getEarphonesByBrand(brand).length >= MIN_INDEXABLE_BRAND_MODEL_COUNT;
+}
+
 export function getBrandNames(): string[] {
   return getBrandSummaries().map((row) => row.brand);
 }

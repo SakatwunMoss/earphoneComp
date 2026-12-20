@@ -24,6 +24,8 @@ export function createPageMetadata(options: {
   description?: string;
   /** クエリなしのパス（例: /brands/Sony）。canonical / OGP の正準 URL に使う */
   path?: string;
+  /** true なら robots: noindex, follow を出す（canonical はそのまま出す） */
+  noindex?: boolean;
 }): Metadata {
   const description = options.description ?? SITE_DESCRIPTION;
   const canonicalPath = options.path ?? "/";
@@ -36,6 +38,7 @@ export function createPageMetadata(options: {
     alternates: {
       canonical: url,
     },
+    ...(options.noindex ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       title: fullTitle,
       description,
