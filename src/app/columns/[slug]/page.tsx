@@ -4,8 +4,6 @@ import { notFound } from "next/navigation";
 
 import { ColumnBody } from "@/components/ColumnBody";
 import { ColumnRelatedProducts } from "@/components/ColumnRelatedProducts";
-import { PromotionNote } from "@/components/PromotionNote";
-import { hasAffiliateLink } from "@/lib/affiliate-display";
 import {
   columns,
   formatColumnDate,
@@ -71,10 +69,6 @@ export default async function ColumnDetailPage({ params }: PageProps) {
         <h1 className="mb-8 text-3xl font-semibold tracking-tight text-gray-900">
           {column.title}
         </h1>
-
-        {relatedEarphones.some(hasAffiliateLink) ? (
-          <PromotionNote className="mb-6" />
-        ) : null}
 
         <ColumnBody body={column.body} products={relatedEarphones} />
 

@@ -15,9 +15,7 @@ import {
   BilingualText,
 } from "@/components/BilingualText";
 import { CompareFloatingBar } from "@/components/CompareFloatingBar";
-import { PromotionNote } from "@/components/PromotionNote";
 import { RemoteImage } from "@/components/RemoteImage";
-import { hasAffiliateLink } from "@/lib/affiliate-display";
 import { comparePagePath, earphonePagePath } from "@/lib/brand-url";
 import { diagnoseCopy, type BilingualCopy } from "@/lib/diagnose/copy";
 import {
@@ -180,10 +178,6 @@ export function DiagnoseResults({
             jaClassName="!text-amber-900/80"
           />
         </div>
-      ) : null}
-
-      {items.some((item) => hasAffiliateLink(item.earphone)) ? (
-        <PromotionNote className="mb-4" />
       ) : null}
 
       <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">

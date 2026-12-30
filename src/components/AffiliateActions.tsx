@@ -1,3 +1,4 @@
+import { PrLabel } from "@/components/AdDisclosure";
 import { AffiliateButton } from "@/components/AffiliateButton";
 import {
   formatAffiliatePriceLine,
@@ -80,20 +81,25 @@ export function AffiliateActions({
   return (
     <div className={className}>
       {shops.length > 0 ? (
-        <div className={shopLayout}>
-          {shops.map((shop) => (
-            <AffiliateButton
-              key={shop.provider}
-              href={shop.href}
-              provider={shop.provider}
-              productId={product.id}
-              productName={product.name}
-              placement={placement}
-              density={density}
-              priceLabel={shop.priceLabel}
-            />
-          ))}
-        </div>
+        <>
+          <p className="mb-1">
+            <PrLabel />
+          </p>
+          <div className={shopLayout}>
+            {shops.map((shop) => (
+              <AffiliateButton
+                key={shop.provider}
+                href={shop.href}
+                provider={shop.provider}
+                productId={product.id}
+                productName={product.name}
+                placement={placement}
+                density={density}
+                priceLabel={shop.priceLabel}
+              />
+            ))}
+          </div>
+        </>
       ) : null}
       {official ? (
         <p className={shops.length > 0 ? "mt-2" : ""}>

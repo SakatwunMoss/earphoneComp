@@ -45,6 +45,22 @@ export default function AboutPage() {
           </section>
 
           <section>
+            <h2 className="mb-3 text-lg font-medium text-gray-900">
+              広告について
+            </h2>
+            <p>
+              当サイトは、楽天アフィリエイト、およびバリューコマース（Yahoo!ショッピング）のアフィリエイトプログラムに参加しています。リンク経由で商品が購入された場合、当サイトが紹介料を受け取ることがあります。詳しくは
+              <Link
+                href="/privacy-policy"
+                className="text-teal-600 underline-offset-2 transition-colors hover:text-teal-700 hover:underline"
+              >
+                プライバシーポリシー
+              </Link>
+              をご覧ください。
+            </p>
+          </section>
+
+          <section>
             <h2 className="mb-3 text-lg font-medium text-gray-900">連絡先</h2>
             <p>
               ご連絡は{" "}

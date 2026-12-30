@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 
+import { AdDisclosureBar } from "@/components/AdDisclosure";
 import { DiagnoseReturningGuard } from "@/components/diagnose/DiagnoseReturningGuard";
 import { Footer } from "@/components/Footer";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
@@ -89,6 +90,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <GoogleAnalytics />
         <DiagnoseReturningGuard />
         <Header />
+        <AdDisclosureBar />
         {children}
         <Footer />
         <Analytics />

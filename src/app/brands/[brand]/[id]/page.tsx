@@ -6,7 +6,6 @@ import { AffiliateActions } from "@/components/AffiliateActions";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Card } from "@/components/Card";
 import { JsonLd } from "@/components/JsonLd";
-import { PromotionNote } from "@/components/PromotionNote";
 import { RemoteImage } from "@/components/RemoteImage";
 import { hasAffiliateLink } from "@/lib/affiliate-display";
 import { brandFromUrlParam, brandPagePath, earphonePagePath } from "@/lib/brand-url";
@@ -103,9 +102,6 @@ export default async function EarphoneDetailPage({ params }: PageProps) {
                     </dd>
                   </div>
                 </dl>
-                {showAffiliate ? (
-                  <PromotionNote className="mt-4" />
-                ) : null}
                 <AffiliateActions
                   product={earphone}
                   placement="detail_top"
